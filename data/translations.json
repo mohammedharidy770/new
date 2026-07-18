@@ -1,0 +1,10 @@
+{
+  "en": {
+    "greeting": "Hello there",
+    "welcome": "Your productivity system is ready to grow from zero."
+  },
+  "ar": {
+    "greeting": "مرحبًا",
+    "welcome": "نظام الإنتاجية جاهز للنمو من الصفر."
+  }
+}

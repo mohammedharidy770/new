@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuvio — Productivity OS</title>
+    <meta name="description" content="Nuvio is a premium productivity platform with focus, analytics, and task management." />
+    <link rel="icon" href="images/favicon.ico" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body data-page="dashboard">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="images/logo.svg" alt="Nuvio logo" />
+          <div>
+            <h1>Nuvio</h1>
+            <p>Productivity OS</p>
+          </div>
+        </div>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link active" href="index.html"><span>◉</span> Dashboard</a>
+          <a class="nav-link" href="tasks.html"><span>☑</span> Tasks</a>
+          <a class="nav-link" href="focus.html"><span>◎</span> Focus</a>
+          <a class="nav-link" href="analytics.html"><span>◌</span> Analytics</a>
+          <a class="nav-link" href="settings.html"><span>⚙</span> Settings</a>
+        </nav>
+        <div class="sidebar-card">
+          <p class="eyebrow">Daily streak</p>
+          <h3 id="streak-count">0 days</h3>
+          <p class="muted">Everything syncs from your real activity.</p>
+        </div>
+      </aside>
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h2 id="page-title">Dashboard</h2>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="theme-toggle" aria-label="Toggle theme">☀</button>
+            <button class="icon-button" id="open-command" aria-label="Open command palette">⌘</button>
+          </div>
+        </header>
+
+        <section class="hero-card card">
+          <div>
+            <p class="eyebrow">Welcome back</p>
+            <h3 id="welcome-name">Hello there</h3>
+            <p class="muted" id="welcome-copy">Your productivity system is ready to grow from zero.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="button primary" href="tasks.html">Create Task</a>
+            <a class="button secondary" href="focus.html">Start Focus</a>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <div class="card metric-card">
+            <div class="metric-head">
+              <p class="eyebrow">Completed</p>
+              <span class="badge success">Live</span>
+            </div>
+            <h3 id="metric-completed">0</h3>
+            <p class="muted">Tasks completed</p>
+          </div>
+          <div class="card metric-card">
+            <div class="metric-head">
+              <p class="eyebrow">Focus</p>
+              <span class="badge accent">Updated</span>
+            </div>
+            <h3 id="metric-focus">0m</h3>
+            <p class="muted">Focus time this week</p>
+          </div>
+          <div class="card metric-card">
+            <div class="metric-head">
+              <p class="eyebrow">Productivity</p>
+              <span class="badge warning">Growing</span>
+            </div>
+            <h3 id="metric-productivity">0%</h3>
+            <p class="muted">Current momentum</p>
+          </div>
+          <div class="card metric-card">
+            <div class="metric-head">
+              <p class="eyebrow">Streak</p>
+              <span class="badge accent">Consistent</span>
+            </div>
+            <h3 id="metric-streak">0 days</h3>
+            <p class="muted">Daily consistency</p>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="card large-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Productivity ring</p>
+                <h3>Today’s momentum</h3>
+              </div>
+              <a class="text-link" href="analytics.html">View analytics</a>
+            </div>
+            <div class="ring-wrap">
+              <div class="progress-ring" id="productivity-ring">
+                <div class="ring-value">0%</div>
+              </div>
+              <div class="ring-copy">
+                <h4 id="ring-title">Your system is waiting</h4>
+                <p id="ring-message">Build your first streak by completing tasks and starting focus sessions.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card large-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Today’s tasks</p>
+                <h3>Priority list</h3>
+              </div>
+              <a class="text-link" href="tasks.html">Manage tasks</a>
+            </div>
+            <div id="dashboard-tasks" class="stack-list"></div>
+          </div>
+        </section>
+
+        <section class="content-grid secondary-grid">
+          <div class="card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Weekly goal</p>
+                <h3>Consistency target</h3>
+              </div>
+            </div>
+            <div class="progress-bar">
+              <div id="weekly-progress" class="progress-fill"></div>
+            </div>
+            <p class="muted" id="weekly-copy">0 of 0 completed this week.</p>
+          </div>
+          <div class="card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Recent activity</p>
+                <h3>Latest updates</h3>
+              </div>
+            </div>
+            <div id="recent-activity" class="stack-list"></div>
+          </div>
+          <div class="card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Upcoming deadlines</p>
+                <h3>Next in line</h3>
+              </div>
+            </div>
+            <div id="upcoming-deadlines" class="stack-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+    <dialog id="command-palette" class="modal hidden" aria-label="Command palette">
+      <div class="modal-panel">
+        <label class="sr-only" for="command-input">Search actions</label>
+        <input id="command-input" type="text" placeholder="Search actions" />
+        <div id="command-results" class="command-results"></div>
+      </div>
+    </dialog>
+    <dialog id="onboarding-modal" class="modal hidden" aria-label="Onboarding"></dialog>
+    <script type="module" src="assets/js/dashboard.js"></script>
+  </body>
+</html>

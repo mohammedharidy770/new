@@ -1,0 +1,16 @@
+.ring-wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.ring-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.text-link {
+  color: var(--primary);
+  font-weight: 600;
+}

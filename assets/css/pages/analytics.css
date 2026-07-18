@@ -1,0 +1,4 @@
+.analytics-grid .metric-card {
+  min-height: 130px;
+  justify-content: center;
+}

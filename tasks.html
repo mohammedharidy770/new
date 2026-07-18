@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuvio — Tasks</title>
+    <link rel="icon" href="images/favicon.ico" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body data-page="tasks">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="images/logo.svg" alt="Nuvio logo" />
+          <div>
+            <h1>Nuvio</h1>
+            <p>Productivity OS</p>
+          </div>
+        </div>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="index.html"><span>◉</span> Dashboard</a>
+          <a class="nav-link active" href="tasks.html"><span>☑</span> Tasks</a>
+          <a class="nav-link" href="focus.html"><span>◎</span> Focus</a>
+          <a class="nav-link" href="analytics.html"><span>◌</span> Analytics</a>
+          <a class="nav-link" href="settings.html"><span>⚙</span> Settings</a>
+        </nav>
+      </aside>
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Workflows</p>
+            <h2>Tasks</h2>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="theme-toggle" aria-label="Toggle theme">☀</button>
+            <button class="icon-button" id="open-command" aria-label="Open command palette">⌘</button>
+          </div>
+        </header>
+        <section class="card task-creator">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Create task</p>
+              <h3>Capture the next move</h3>
+            </div>
+          </div>
+          <form id="task-form" class="task-form">
+            <label class="sr-only" for="task-title">Task title</label>
+            <input id="task-title" required placeholder="Task title" />
+            <label class="sr-only" for="task-description">Task details</label>
+            <input id="task-description" placeholder="Details" />
+            <label class="sr-only" for="task-priority">Task priority</label>
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+            <label class="sr-only" for="task-due-date">Due date</label>
+            <input id="task-due-date" type="date" />
+            <button class="button primary" type="submit">Add task</button>
+          </form>
+        </section>
+        <section class="card">
+          <div class="section-heading space-between">
+            <div>
+              <p class="eyebrow">Task board</p>
+              <h3>Daily operations</h3>
+            </div>
+            <div class="task-toolbar">
+              <label class="sr-only" for="task-search">Search tasks</label>
+              <input id="task-search" placeholder="Search" />
+              <label class="sr-only" for="task-filter">Filter tasks</label>
+              <select id="task-filter">
+                <option value="all">All</option>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </div>
+          <div id="tasks-list" class="tasks-list"></div>
+        </section>
+      </main>
+    </div>
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+    <dialog id="command-palette" class="modal hidden" aria-label="Command palette">
+      <div class="modal-panel">
+        <label class="sr-only" for="command-input">Search actions</label>
+        <input id="command-input" type="text" placeholder="Search actions" />
+        <div id="command-results" class="command-results"></div>
+      </div>
+    </dialog>
+    <script type="module" src="assets/js/tasks.js"></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+.button,
+.icon-button,
+.mode-chip,
+.ambient-chip {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: transform var(--transition), background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+.button:hover,
+.icon-button:hover,
+.mode-chip:hover,
+.ambient-chip:hover {
+  transform: translateY(-1px);
+}
+
+.button.primary {
+  background: var(--primary);
+  color: white;
+}
+
+.button.secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.button.danger {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--danger);
+}
+
+.icon-button {
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.mode-chip,
+.ambient-chip {
+  padding: 8px 12px;
+  background: var(--surface-2);
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.mode-chip.active,
+.ambient-chip.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: transparent;
+}

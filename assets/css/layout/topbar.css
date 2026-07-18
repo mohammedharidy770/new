@@ -1,0 +1,11 @@
+.topbar {
+  padding-bottom: 4px;
+}
+
+.topbar .icon-button {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}

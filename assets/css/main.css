@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap');
+
+@import 'variables.css';
+@import 'reset.css';
+@import 'animations.css';
+@import 'responsive.css';
+
+@import 'layout/layout.css';
+@import 'layout/sidebar.css';
+@import 'layout/topbar.css';
+
+@import 'components/buttons.css';
+@import 'components/cards.css';
+@import 'components/forms.css';
+@import 'components/modal.css';
+@import 'components/toast.css';
+@import 'components/loader.css';
+@import 'components/dropdown.css';
+@import 'components/tooltip.css';
+@import 'components/badge.css';
+@import 'components/progress.css';
+@import 'components/tables.css';
+@import 'components/notifications.css';
+
+@import 'pages/dashboard.css';
+@import 'pages/tasks.css';
+@import 'pages/focus.css';
+@import 'pages/analytics.css';
+@import 'pages/settings.css';
+@import 'pages/onboarding.css';
+@import 'pages/notfound.css';

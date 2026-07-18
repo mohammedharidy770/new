@@ -1,0 +1,41 @@
+.tasks-list,
+.stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-item,
+.activity-item,
+.report-item,
+.stat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-item:last-child,
+.activity-item:last-child,
+.report-item:last-child,
+.stat-item:last-child {
+  border-bottom: 0;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 220px;
+  margin-top: 10px;
+}
+
+.chart-bar {
+  flex: 1;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, var(--primary), #9db7ff);
+  transition: height 0.3s ease;
+  min-height: 8px;
+}

@@ -1,0 +1,4 @@
+[
+  { "id": "first-step", "name": "First Step", "description": "Complete your first task." },
+  { "id": "flow-state", "name": "Flow State", "description": "Complete five tasks." }
+]
